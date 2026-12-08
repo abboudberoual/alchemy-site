@@ -1,0 +1,68 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Alchemy — Privacy policy</title><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk&family=Instrument+Serif&display=swap" rel="stylesheet"><style>body{font-family:'Hanken Grotesk',system-ui,sans-serif;max-width:720px;margin:48px auto;padding:0 20px;line-height:1.6;color:#1a1a1a;background:#f7f4ec}h1,h2{font-family:'Instrument Serif',Georgia,serif;font-weight:400}h1{font-size:2.2em}a{color:#8a6a2c}@media(prefers-color-scheme:dark){body{background:#09090a;color:#edebe6}a{color:#c9a86a}}</style></head><body>
+<!-- Generated from docs/privacy-policy.md; edit the markdown, not this file. -->
+<h1>Alchemy browser extension — Privacy policy</h1>
+<p><em>Effective: December 6, 2026. Applies to the Alchemy browser extension, closed beta (version 0.x). French version: <a href="confidentialite.html">politique-confidentialite.md</a>. The two versions say the same thing; if they ever differ, the stricter reading applies.</em></p>
+<p>Alchemy helps you pay with the best of <strong>your own</strong> credit cards. At checkout it suggests which of your cards earns the most and, if you tap <strong>Use</strong>, fills that card into the store's payment form. It never issues a card, never processes a payment and never sits between you and the store.</p>
+<p>This policy is short because the extension collects almost nothing: <strong>your card data never leaves your device.</strong></p>
+<h2>1. What stays on your device</h2>
+<p>Everything below is kept in your browser's own local extension storage (<code>chrome.storage.local</code>) and IndexedDB on this device. None of it is ever sent to Alchemy or anyone else.</p>
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>Why</th>
+<th>How it is kept</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Card number, expiry date, name on card</td>
+<td>To fill the store's form when you tap <strong>Use</strong></td>
+<td>Encrypted with AES-GCM using a key created on this device that cannot be exported, even by the extension. Decrypted only at the moment of a fill.</td>
+</tr>
+<tr>
+<td>Card list: the card product you picked, a nickname and the last 4 digits</td>
+<td>To show your cards and choose between them</td>
+<td>Local storage</td>
+</tr>
+<tr>
+<td>Your language choice (Automatic / English / Français)</td>
+<td>To show the extension in your language</td>
+<td>Local storage</td>
+</tr>
+<tr>
+<td>"I'm carrying a balance on this card" checkboxes</td>
+<td>So we steer you away from a card that would charge interest</td>
+<td>Local storage (the card's internal id only)</td>
+</tr>
+<tr>
+<td>Spending totals per card and category for the current reward period</td>
+<td>So a card that has hit its reward cap is not suggested</td>
+<td>Local storage (amounts per card/category, no store names, no card numbers)</td>
+</tr>
+<tr>
+<td>Beta feedback log ("Right card? 👍 / 👎")</td>
+<td>So you can tell us when a suggestion was wrong</td>
+<td>Local storage, at most 500 entries: date, store's web address (host only), purchase category, card product, an amount band (e.g. "under $100"), currency, whether each field filled, your answer. Never a card number, last 4 digits, name, expiry, address, order contents, exact amount or time.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The security code (CVV/CVC) is never stored, never typed and never seen by Alchemy.</strong> You type it yourself into the store's own field; after a fill the extension only places your cursor there.</p>
+<h2>2. What the extension reads on web pages</h2>
+<p>On pages that look like a checkout (and on the stores in our built-in store list), the extension reads the <strong>structure</strong> of the page — which payment fields exist, the order total and currency shown, and, on stores that keep your cards on file, the network and last 4 digits shown next to each saved card. It uses this only to choose a card and fill the form, on your device. It does not read what you type, does not record the pages you visit and does not keep any of this after the page closes (apart from the feedback entry, if you answer "Right card?", and the page report described next).</p>
+<p>If you press <strong>Fill this page</strong> in the extension's menu and no card form is found, or if you press <strong>Use</strong> and the card could not be filled, the extension saves a page report in the same on-device feedback file: the store's address, and the names and types of the page's form fields and frames — never anything typed in them. It stays on your device until you export it yourself.</p>
+<h2>3. What is sent off your device</h2>
+<p><strong>Nothing.</strong> The extension contains no analytics, no advertising, no tracking and no code that sends data to Alchemy or to third parties. Card details reach exactly one place: the payment form of the store you are on, and only when you tap <strong>Use</strong>.</p>
+<p>The beta feedback log leaves your device only if <strong>you</strong> press <strong>Export</strong> in the extension and choose to send us the file yourself.</p>
+<p><strong>Beta feedback page.</strong> If you choose to fill in the feedback form on our website (feedback.html), it collects what you enter there: the store, what happened, an optional note, an optional email for a reply, and, if you attach it, your exported feedback file — reduced in your browser to the log fields listed above. The page refuses anything that looks like a card number. Submissions are stored in our Supabase database in Canada (ca-central-1), can be read only by the founders, and are deleted after 12 months. The extension itself still sends nothing: the file reaches us only if you attach it on that page.</p>
+<h2>4. Sharing and sale</h2>
+<p>We do not sell, rent or share your data. We cannot: we do not receive it.</p>
+<h2>5. Deleting your data</h2>
+<p>Remove a card in the extension's popup to delete it. Uninstalling the extension deletes everything it stored on this device, including the encryption key. Because we hold no copy, there is nothing for us to delete on our side.</p>
+<h2>6. Children</h2>
+<p>The extension is meant for adults who hold credit cards. It is not directed to children.</p>
+<h2>7. Changes</h2>
+<p>If a future version changes any of the above — for example, an optional account to use your cards on several devices — we will update this policy, change its effective date, and ask for your consent in the extension before anything leaves your device.</p>
+<h2>8. Contact</h2>
+<p>Questions: abboudberoual@gmail.com. Alchemy, Toronto, Ontario, Canada.</p>
+</body></html>

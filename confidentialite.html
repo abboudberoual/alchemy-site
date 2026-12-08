@@ -1,0 +1,68 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Alchemy — Politique de confidentialité</title><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk&family=Instrument+Serif&display=swap" rel="stylesheet"><style>body{font-family:'Hanken Grotesk',system-ui,sans-serif;max-width:720px;margin:48px auto;padding:0 20px;line-height:1.6;color:#1a1a1a;background:#f7f4ec}h1,h2{font-family:'Instrument Serif',Georgia,serif;font-weight:400}h1{font-size:2.2em}a{color:#8a6a2c}@media(prefers-color-scheme:dark){body{background:#09090a;color:#edebe6}a{color:#c9a86a}}</style></head><body>
+<!-- Generated from docs/politique-confidentialite.md; edit the markdown, not this file. -->
+<h1>Extension de navigateur Alchemy — Politique de confidentialité</h1>
+<p><em>En vigueur le : 6 décembre 2026. S'applique à l'extension de navigateur Alchemy, bêta fermée (version 0.x). Version anglaise : <a href="privacy.html">privacy-policy.md</a>. Les deux versions disent la même chose; en cas d'écart, l'interprétation la plus stricte s'applique.</em></p>
+<p>Alchemy vous aide à payer avec la meilleure de <strong>vos propres</strong> cartes de crédit. Au paiement, elle vous indique laquelle de vos cartes rapporte le plus et, si vous touchez <strong>Utiliser</strong>, elle remplit le formulaire de paiement du marchand avec cette carte. Alchemy n'émet aucune carte, ne traite aucun paiement et ne s'interpose jamais entre vous et le marchand.</p>
+<p>Cette politique est courte parce que l'extension ne recueille presque rien : <strong>les données de vos cartes ne quittent jamais votre appareil.</strong></p>
+<h2>1. Ce qui reste sur votre appareil</h2>
+<p>Tout ce qui suit est conservé dans le stockage local de l'extension de votre navigateur (<code>chrome.storage.local</code>) et dans IndexedDB, sur cet appareil. Rien de cela n'est jamais envoyé à Alchemy ni à qui que ce soit.</p>
+<table>
+<thead>
+<tr>
+<th>Quoi</th>
+<th>Pourquoi</th>
+<th>Comment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Numéro de carte, date d'expiration, nom sur la carte</td>
+<td>Pour remplir le formulaire du marchand quand vous touchez <strong>Utiliser</strong></td>
+<td>Chiffrés en AES-GCM avec une clé créée sur cet appareil et impossible à exporter, même par l'extension. Déchiffrés seulement au moment du remplissage.</td>
+</tr>
+<tr>
+<td>Liste de cartes : le produit choisi, un surnom et les 4 derniers chiffres</td>
+<td>Pour afficher vos cartes et choisir entre elles</td>
+<td>Stockage local</td>
+</tr>
+<tr>
+<td>Votre choix de langue (Automatique / English / Français)</td>
+<td>Pour afficher l'extension dans votre langue</td>
+<td>Stockage local</td>
+</tr>
+<tr>
+<td>Cases « Je reporte un solde sur cette carte »</td>
+<td>Pour vous éviter une carte qui vous coûterait des intérêts</td>
+<td>Stockage local (identifiant interne de la carte seulement)</td>
+</tr>
+<tr>
+<td>Totaux de dépenses par carte et par catégorie pour la période de récompenses en cours</td>
+<td>Pour ne pas suggérer une carte qui a atteint son plafond</td>
+<td>Stockage local (montants par carte/catégorie, sans nom de marchand ni numéro de carte)</td>
+</tr>
+<tr>
+<td>Journal de rétroaction bêta (« Bonne carte ? 👍 / 👎 »)</td>
+<td>Pour que vous puissiez nous signaler une mauvaise suggestion</td>
+<td>Stockage local, 500 entrées au plus : date, adresse Web du marchand (nom d'hôte seulement), catégorie d'achat, produit de carte, tranche de montant (p. ex. « moins de 100 $ »), devise, résultat du remplissage par champ, votre réponse. Jamais de numéro de carte, de 4 derniers chiffres, de nom, de date d'expiration, d'adresse, de contenu de commande, de montant exact ni d'heure.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Le code de sécurité (CVV/CVC) n'est jamais conservé, jamais saisi et jamais vu par Alchemy.</strong> Vous le tapez vous-même dans le champ du marchand; après le remplissage, l'extension place seulement votre curseur dans ce champ.</p>
+<h2>2. Ce que l'extension lit sur les pages Web</h2>
+<p>Sur les pages qui ressemblent à une page de paiement (et sur les marchands de notre liste intégrée), l'extension lit la <strong>structure</strong> de la page — quels champs de paiement existent, le total et la devise affichés et, chez les marchands qui conservent vos cartes, le réseau et les 4 derniers chiffres affichés à côté de chaque carte enregistrée. Elle s'en sert uniquement pour choisir une carte et remplir le formulaire, sur votre appareil. Elle ne lit pas ce que vous tapez, n'enregistre pas les pages que vous visitez et ne conserve rien de tout cela après la fermeture de la page (sauf l'entrée de rétroaction, si vous répondez à « Bonne carte ? », et le rapport de page décrit ci-dessous).</p>
+<p>Si vous appuyez sur <strong>Remplir cette page</strong> dans le menu de l'extension et qu'aucun formulaire de carte n'est trouvé, ou si vous appuyez sur <strong>Utiliser</strong> et que la carte n'a pas pu être remplie, l'extension enregistre un rapport de page dans le même fichier de rétroaction, sur votre appareil : l'adresse du marchand, ainsi que les noms et types des champs et des cadres de la page — jamais ce qui y est tapé. Il reste sur votre appareil jusqu'à ce que vous l'exportiez vous-même.</p>
+<h2>3. Ce qui est envoyé hors de votre appareil</h2>
+<p><strong>Rien.</strong> L'extension ne contient aucun outil d'analyse, aucune publicité, aucun pistage et aucun code qui envoie des données à Alchemy ou à des tiers. Les données de carte n'atteignent qu'un seul endroit : le formulaire de paiement du marchand sur lequel vous êtes, et seulement quand vous touchez <strong>Utiliser</strong>.</p>
+<p>Le journal de rétroaction bêta ne quitte votre appareil que si <strong>vous</strong> appuyez sur <strong>Exporter</strong> dans l'extension et choisissez de nous envoyer le fichier vous-même.</p>
+<p><strong>Page d'avis bêta.</strong> Si vous choisissez de remplir le formulaire d'avis sur notre site (avis.html), il recueille ce que vous y entrez : le marchand, ce qui s'est passé, une note facultative, un courriel facultatif pour vous répondre et, si vous le joignez, votre fichier d'avis exporté — réduit dans votre navigateur aux champs du journal décrits plus haut. La page refuse tout ce qui ressemble à un numéro de carte. Les envois sont conservés dans notre base de données Supabase au Canada (ca-central-1), ne peuvent être lus que par les fondateurs et sont supprimés après 12 mois. L'extension elle-même n'envoie toujours rien : le fichier ne nous parvient que si vous le joignez sur cette page.</p>
+<h2>4. Partage et vente</h2>
+<p>Nous ne vendons, ne louons et ne partageons pas vos données. Nous ne le pourrions pas : nous ne les recevons pas.</p>
+<h2>5. Supprimer vos données</h2>
+<p>Retirez une carte dans la fenêtre de l'extension pour la supprimer. Désinstaller l'extension supprime tout ce qu'elle a conservé sur cet appareil, y compris la clé de chiffrement. Comme nous n'en avons aucune copie, il n'y a rien à supprimer de notre côté.</p>
+<h2>6. Enfants</h2>
+<p>L'extension s'adresse aux adultes titulaires de cartes de crédit. Elle ne vise pas les enfants.</p>
+<h2>7. Modifications</h2>
+<p>Si une version future change quoi que ce soit ci-dessus — par exemple un compte facultatif pour utiliser vos cartes sur plusieurs appareils — nous mettrons cette politique à jour, changerons sa date d'entrée en vigueur et vous demanderons votre consentement dans l'extension avant que quoi que ce soit ne quitte votre appareil.</p>
+<h2>8. Nous joindre</h2>
+<p>Questions : abboudberoual@gmail.com. Alchemy, Toronto (Ontario), Canada.</p>
+</body></html>

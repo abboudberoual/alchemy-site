@@ -1,0 +1,32 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>Alchemy — Avis bêta</title><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet"><style>
+:root{--bg:#f7f4ec;--ink:#1a1a1a;--muted:#6f6c66;--gold:#8a6a2c;--line:rgba(0,0,0,.12);--field:#fffdf8;--err:#9a3b2b}
+@media(prefers-color-scheme:dark){:root{--bg:#09090a;--ink:#edebe6;--muted:#8e8c86;--gold:#c9a86a;--line:rgba(255,255,255,.085);--field:#121213;--err:#e39a85}}
+*{box-sizing:border-box}body{font-family:'Hanken Grotesk',system-ui,sans-serif;max-width:560px;margin:48px auto;padding:0 16px;line-height:1.5;color:var(--ink);background:var(--bg)}
+header{display:flex;align-items:center;gap:10px;margin-bottom:8px}header a{margin-left:auto;font-size:.9em}
+h1{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:2.4em;line-height:1.1;margin:.4em 0 .6em}h1 em{color:var(--gold)}
+a{color:var(--gold)}form{display:grid;gap:16px}label{display:grid;gap:6px;font-weight:500}label span{font-weight:400;color:var(--muted)}
+input,select,textarea{font:inherit;color:inherit;background:var(--field);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}textarea{min-height:96px;resize:vertical}
+input:focus,select:focus,textarea:focus,button:focus{outline:2px solid var(--gold);outline-offset:2px}
+button{font:inherit;font-weight:500;border:0;border-radius:999px;padding:12px 22px;background:var(--gold);color:var(--bg);cursor:pointer;justify-self:start}button:disabled{opacity:.6;cursor:default}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}.status{min-height:1.5em;margin:0}.status.err{color:var(--err)}.status.ok{color:var(--gold)}
+footer{margin-top:40px;font-size:.85em;color:var(--muted)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body>
+<header><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="au" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8d3a4"/><stop offset=".55" stop-color="#c9a86a"/><stop offset="1" stop-color="#8f733f"/></linearGradient></defs><path d="M3.2 15.5V3.2h19.6" fill="none" stroke="url(#au)" stroke-width="1.4" opacity=".45"/><text x="16.5" y="25" text-anchor="middle" font-family="Instrument Serif,Georgia,serif" font-size="21" fill="url(#au)">A</text><path d="M1.5 19.4C8.8 13.9 14.6 21.9 30.5 14.9C15.6 23.8 8.6 16.7 1.5 19.4Z" fill="url(#au)"/></svg><strong>Alchemy</strong><a href="feedback.html" hreflang="en" lang="en">English</a></header>
+<!-- T-050: hand-kept pair (feedback.html / avis.html); test/feedback-page.test.ts checks both have the same fields. -->
+<main>
+<h1>Dites-nous comment ça s'est <em>passé</em>.</h1>
+<form id="fb" novalidate data-msg-thanks="Merci — bien reçu." data-msg-sending="Envoi…" data-msg-card="Retirez les numéros de carte et réessayez" data-msg-large="Fichier trop lourd (64 Ko max)" data-msg-file="Ce n'est pas un fichier d'avis Alchemy" data-msg-invalid="Vérifiez le courriel et réessayez" data-msg-offline="Les avis ne sont pas encore ouverts" data-msg-error="Envoi impossible — réessayez plus tard">
+<label>Marchand<input name="store" maxlength="200" autocomplete="off" placeholder="ex. exemple.ca"></label>
+<label>Ce qui s'est passé<select name="outcome" required><option value="filled">Rempli correctement</option><option value="wrong-card">Mauvaise carte</option><option value="didnt-fill">Pas rempli</option><option value="no-popup">Fenêtre absente</option><option value="other">Autre</option></select></label>
+<label>Note <span>facultatif</span><textarea name="note" maxlength="1000"></textarea></label>
+<label>Courriel <span>facultatif, pour une réponse</span><input name="email" type="email" maxlength="254" autocomplete="email"></label>
+<label>Fichier d'avis <span>facultatif, via Envoyer un avis</span><input name="file" type="file" accept=".json,application/json"></label>
+<div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+<button type="submit">Envoyer</button>
+<p id="status" class="status" role="status" aria-live="polite"></p>
+</form>
+</main>
+<footer>Conservé au Canada, 12 mois. Ne tapez jamais de numéro de carte ici. <a href="confidentialite.html">Politique de confidentialité</a></footer>
+<script src="feedback-config.js"></script><script src="feedback-sanitize.js"></script><script src="feedback-form.js"></script>
+</body></html>

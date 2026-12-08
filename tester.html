@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Alchemy — tester guide</title><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Instrument+Serif&display=swap" rel="stylesheet"><style>
+:root{--bg:#f7f4ec;--ink:#1a1a1a;--muted:#6f6c66;--gold:#8a6a2c;--line:rgba(0,0,0,.12)}
+@media(prefers-color-scheme:dark){:root{--bg:#09090a;--ink:#edebe6;--muted:#8e8c86;--gold:#c9a86a;--line:rgba(255,255,255,.085)}}
+*{box-sizing:border-box}body{font-family:'Hanken Grotesk',system-ui,sans-serif;max-width:640px;margin:48px auto;padding:0 16px;line-height:1.5;color:var(--ink);background:var(--bg)}
+header{display:flex;align-items:center;gap:10px}header a{margin-left:auto;font-size:.9em}
+h1,h2{font-family:'Instrument Serif',Georgia,serif;font-weight:400;line-height:1.15}h1{font-size:2.4em;margin:.5em 0 .4em}h2{font-size:1.6em;margin:1.6em 0 .3em;padding-top:.8em;border-top:1px solid var(--line)}
+p{margin:.35em 0}a{color:var(--gold)}strong{font-weight:600}
+img{display:block;width:100%;height:auto;margin:14px 0;border:1px solid var(--line);border-radius:10px}
+footer{margin-top:40px;font-size:.85em;color:var(--muted)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body>
+<!-- Generated from docs/beta/tester-guide.md by landing/make-tester.py; edit the markdown, not this file. -->
+<header><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="au" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8d3a4"/><stop offset=".55" stop-color="#c9a86a"/><stop offset="1" stop-color="#8f733f"/></linearGradient></defs><path d="M3.2 15.5V3.2h19.6" fill="none" stroke="url(#au)" stroke-width="1.4" opacity=".45"/><text x="16.5" y="25" text-anchor="middle" font-family="Instrument Serif,Georgia,serif" font-size="21" fill="url(#au)">A</text><path d="M1.5 19.4C8.8 13.9 14.6 21.9 30.5 14.9C15.6 23.8 8.6 16.7 1.5 19.4Z" fill="url(#au)"/></svg><strong>Alchemy</strong><a href="testeur.html" hreflang="fr" lang="fr">Français</a></header>
+<main>
+<h1>Alchemy beta — tester guide</h1>
+<h2>What it does</h2>
+<p>Alchemy picks the best of your own cards at checkout.</p>
+<h2>Install</h2>
+<p>Chrome on a computer → <a href="https://chromewebstore.google.com/detail/alchemy/dlcdenmmdmndkibhdhfkaaoocchcejfa" target="_blank" rel="noopener">Alchemy on the Chrome Web Store</a> → <strong>Add to Chrome</strong>.</p>
+<p>Pin it: puzzle icon → pin Alchemy.</p>
+<h2>Add your cards</h2>
+<p>Click the Alchemy icon → <strong>Add a card</strong>.</p>
+<p>Pick the card, type its details once.</p>
+<p>Card details stay encrypted on this device.</p>
+<p>Never send us a full card number.</p>
+<img src="screenshot-3-popup-en.png" alt="The popup: your cards, add a card" width="1280" height="800" loading="lazy">
+<h2>At checkout</h2>
+<p>Read the line: which card, and why.</p>
+<p>Press <strong>Use</strong> — the card is filled.</p>
+<p>Type the security code yourself.</p>
+<img src="screenshot-1-suggest-en.png" alt="The suggestion at checkout" width="1280" height="800" loading="lazy">
+<img src="screenshot-2-filled-en.png" alt="After Use: filled, security code left to you" width="1280" height="800" loading="lazy">
+<h2>Saved cards (Amazon and others)</h2>
+<p>Alchemy tells you which saved card to pick.</p>
+<p>Pick the card ending in the digits shown.</p>
+<h2>When it misses a checkout</h2>
+<p>Click the Alchemy icon → <strong>Fill this page</strong>.</p>
+<h2>Send feedback</h2>
+<p>After a fill, answer <strong>Right card?</strong> 👍 / 👎.</p>
+<p>Popup → <strong>Send feedback</strong>: saves your file, opens the feedback page.</p>
+<p>Or open the <a href="feedback.html">feedback page</a> and attach the file.</p>
+<h2>Known limits</h2>
+<p>Beta: rates may lag issuer changes.</p>
+<p>Chrome on a computer only.</p>
+<p>Cards shown in screenshots are fictional.</p>
+</main>
+<footer><a href="privacy.html">Privacy policy</a></footer>
+</body></html>
